@@ -15,13 +15,15 @@ Sprint_6/
 │   ├── __init__.py
 │   ├── test_faq.py     # Тесты раздела FAQ
 │   └── test_order.py   # Тесты оформления заказа
-├── data/               # Тестовые данные
+├── data/               # Тестовые данные и конфигурация
 │   ├── __init__.py
-│   └── test_data.py    # Наборы данных для заказов
+│   ├── test_data.py    # Наборы данных для заказов и ответы FAQ
+│   └── urls.py         # URL-адреса страниц
 ├── locators/           # Локаторы элементов
 │   ├── __init__.py
 │   ├── main_page_locators.py
 │   └── order_page_locators.py
+├── allure_results/     # Результаты Allure-отчётов
 ├── conftest.py         # Фикстуры pytest
 ├── requirements.txt    # Зависимости
 └── README.md           # Этот файл
@@ -56,6 +58,25 @@ pytest tests/test_faq.py -v
 Запустить тесты заказа:
 ```bash
 pytest tests/test_order.py -v
+```
+
+## Allure Reports
+
+Для генерации и просмотра отчётов Allure:
+
+1. Установите Allure:
+```bash
+brew install allure  # для macOS
+```
+
+2. Запустите тесты с генерацией отчётов:
+```bash
+pytest --alluredir=allure_results
+```
+
+3. Откройте отчёт:
+```bash
+allure serve allure_results
 ```
 
 ## Описание тестов

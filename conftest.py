@@ -29,3 +29,9 @@ def main_page(driver):
 @pytest.fixture
 def order_page(driver):
     return OrderPage(driver)
+
+
+@pytest.fixture(scope="function")
+def open_main_page(main_page):
+    main_page.open_main_page()
+    main_page.scroll_to_bottom()

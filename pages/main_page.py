@@ -13,11 +13,7 @@ class MainPage(BasePage):
     def open_main_page(self) -> None:
         self.open(MainPageLocators.URL)
 
-    @allure.step('Скролл до самого низа')
-    def scroll_to_bottom(self) -> None:
-        self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight)")
-
-    @allure.step('Нажимаем кнопку "Заказать" вверху страницы')  
+    @allure.step('Нажимаем кнопку "Заказать" вверху страницы')
     def click_order_button_top(self) -> None:
         self.scroll_to_element(MainPageLocators.ORDER_BUTTON_TOP)
         self.click(MainPageLocators.ORDER_BUTTON_TOP)
@@ -83,15 +79,3 @@ class MainPage(BasePage):
             element = self.find_element(locators[question_number])
             return element.is_displayed()
         return False
-
-    @allure.step('Получаем количество открытых окон')
-    def get_window_handles_count(self) -> int:
-        return len(self.driver.window_handles)
-
-    @allure.step('Переключаемся на окно по индексу')
-    def switch_to_window(self, index: int) -> None:
-        self.driver.switch_to.window(self.driver.window_handles[index])
-
-    @allure.step('Получаем текущий URL')
-    def get_current_url(self) -> str:
-        return self.driver.current_url

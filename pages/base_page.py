@@ -1,4 +1,5 @@
 import allure
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.remote.webdriver import WebDriver
@@ -72,3 +73,28 @@ class BasePage:
     def scroll_to_element(self, locator) -> None:
         element = self.wait_for_element(locator)
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+
+    @allure.step('Скроллим страницу в самый низ')
+    def scroll_to_bottom(self) -> None:
+        self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight)")
+
+    @allure.step('Получаем количество открытых окон')
+    def get_window_handles_count(self) -> int:
+        return len(self.driver.window_handles)
+
+    @allure.step('Ждём открытия нового окна')
+    def wait_for_new_window(self, expected_count: int = 2, timeout: int = 5) -> None:
+        wait = WebDriverWait(self.driver, timeout)
+        wait.until(lambda d: len(d.window_handles) >= expected_count)
+
+    @allure.step('Переключаемся на окно по индексу')
+    def switch_to_window(self, index: int) -> None:
+        self.driver.switch_to.window(self.driver.window_handles[index])
+
+    @allure.step('Получаем текущий URL')
+    def get_current_url(self) -> str:
+        return self.driver.current_url
+
+    @allure.step('Ожидаем загрузки страницы Яндекса')
+    def wait_for_ya_page(self, timeout: int = 10) -> None:
+        WebDriverWait(self.driver, timeout).until(EC.url_contains("ya.ru"))

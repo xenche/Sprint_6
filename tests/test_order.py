@@ -1,8 +1,7 @@
-from time import sleep
-
 import allure
 import pytest
-from data.test_data import ORDER_DATA_1, ORDER_DATA_2, MAIN_PAGE_URL, YA_URL
+from data.test_data import ORDER_DATA_1, ORDER_DATA_2
+from data.urls import MAIN_PAGE_URL, YA_URL
 
 
 class TestOrder:
@@ -23,10 +22,10 @@ class TestOrder:
         
         main_page.click_logo_yandex()
 
-        sleep(5)
-        assert len(driver.window_handles) >= 2, "Новое окно не открылось"
+        main_page.wait_for_new_window(expected_count=2)
         
         main_page.switch_to_window(1)
+        main_page.wait_for_ya_page()
         current_url = main_page.get_current_url()
         assert YA_URL in current_url, f"Ожидался URL Яндекса, но открылся: {current_url}"
 
