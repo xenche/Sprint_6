@@ -1,5 +1,3 @@
-from time import sleep
-
 import allure
 
 from pages.base_page import BasePage
@@ -44,11 +42,10 @@ class OrderPage(BasePage):
     def fill_date(self, date: str) -> None:
         self.wait_for_element(OrderPageLocators.DATE_INPUT)
         self.send_keys(OrderPageLocators.DATE_INPUT, date)
-        sleep(8)
 
     @allure.step('Выбраем срок аренды')
     def fill_rental_period(self, period: str) -> None:
-        self.wait_for_element_clickable(OrderPageLocators.RENTAL_PERIOD_DROPDOWN_ARROW)
+        self.wait_for_element_clickable(OrderPageLocators.RENTAL_PERIOD_DROPDOWN_ARROW, timeout=10)
         self.click(OrderPageLocators.RENTAL_PERIOD_DROPDOWN_ARROW)
         self.wait_for_element(OrderPageLocators.RENTAL_PERIOD_DROPDOWN)
         options = self.find_elements(OrderPageLocators.RENTAL_PERIOD_DROPDOWN)

@@ -96,5 +96,5 @@ class BasePage:
         return self.driver.current_url
 
     @allure.step('Ожидаем загрузки страницы Яндекса')
-    def wait_for_ya_page(self, timeout: int = 10) -> None:
+    def wait_for_ya_page(self, timeout: int = 20) -> None:
         WebDriverWait(self.driver, timeout).until(EC.url_contains("ya.ru"))

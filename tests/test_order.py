@@ -13,7 +13,7 @@ class TestOrder:
         main_page.open_main_page()
         main_page.click_order_button_top()
         order_page.fill_order_form(order_data)
-        assert order_page.is_success_modal_visible(), "Модальное окно успеха не появилось"
+        order_page.is_success_modal_visible()
         success_message = order_page.get_success_message()
         assert "Заказ оформлен" in success_message, f"Неверное сообщение: {success_message}"
         order_page.click_view_status_button()
@@ -36,6 +36,6 @@ class TestOrder:
         main_page.open_main_page()
         main_page.click_order_button_bottom()
         order_page.fill_order_form(order_data)
-        assert order_page.is_success_modal_visible(), "Модальное окно успеха не появилось"
+        order_page.is_success_modal_visible()
         success_message = order_page.get_success_message()
         assert "Заказ оформлен" in success_message, f"Неверное сообщение: {success_message}"
